@@ -7,6 +7,15 @@ title = 'Your PostgreSQL database is not slow, it's cold'
 ## Introduction
 intro here, why PG can be a fast in mem db. break the myth that RDBMS = slow disk I/O.
 
+Start with quote of former colleague
+
+**Table of Contents**
+1. [The Shared Buffer Cache Explained](#1-the-shared-buffer-cache-explained)
+2. [The OS Cache](#2-the-os-cache)
+3. [Demonstration](#3-demonstration)
+4. [The Working Set](#4-the-working-set)
+5. [Takeaways](#5-takeaways)
+
 ### 1. The Shared Buffer Cache Explained  
 from disk to memory  
 how a query reads: check buffer cache first, only go to disk on a miss  
