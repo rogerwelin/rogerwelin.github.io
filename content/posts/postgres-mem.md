@@ -5,9 +5,20 @@ title = 'Your PostgreSQL database is not slow, it's cold'
 +++
 
 ## Introduction
-intro here, why PG can be a fast in mem db. break the myth that RDBMS = slow disk I/O.
 
-Start with quote of former colleague
+Years ago a colleague of mine said something in a architecture meeting that I desperately want to ....
+
+> Reading from memory is fast while reading from disk is slow. Therefore we should avoid using relational databases like Postgres.
+
+Nobody in the room argued. Why would they? Both of those facts are correct, and they aren't close calls. A read from RAM takes on the order of 100 nanoseconds. A read from a good NVMe drive takes around 100 microseconds - a thousand times longer. On the spinning disks many of us grew up with it was closer to 10 milliseconds, a hundred thousand times longer. If your database really did go to disk for every row it handed back, it would be slow, and no amount of tuning would rescue it.
+
+The problem is the word *therefore*.
+
+The argument only holds if you accept a third claim, one that never gets said out loud because everyone assumes it: that a relational database reads from disk. Postgres mostly doesn't. It reads from memory, and it goes to disk only to refill that memory when what it needs isn't already there. A query that finds its data in the buffer cache never issues a read syscall at all - it follows a pointer into shared memory and hands you the row.
+
+That's the part worth internalizing: **Postgres is an in-memory database that happens to keep a durable copy on disk**. When it feels slow, it's rarely because it's relational. It's because the memory it reads from is empty, or too small to hold the data you keep asking for. Your database isn't slow. It's cold.
+
+To see why, we'll follow a single 8 KB page on its way to your query, starting with the memory Postgres actually reads from: **the shared buffer cache**.
 
 **Table of Contents**
 1. [The Shared Buffer Cache Explained](#1-the-shared-buffer-cache-explained)
