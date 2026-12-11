@@ -14,9 +14,9 @@ Nobody argued. Neither did I. Both facts are true, and it isn't close: a read fr
 
 The problem is the word *therefore*.
 
-The argument only holds if you accept a third claim, one that never gets said out loud: that a relational database reads from disk. **Postgres never reads your rows from disk. It reads them from memory, and uses disk to refill that memory when something is missing.** That's not the textbook definition of an in-memory database, but once the memory is warm it behaves like one.
+It assumes a relational database goes to disk for every query. **Postgres reads your data from memory, and goes to disk for the pages that memory doesn't have.**
 
-So when Postgres is slow for the reason my colleague feared, it's not because it's relational. It's because that memory is empty, or too small for the data you keep asking for. Your database isn't slow. It's cold.
+A query that has to wait for disk is slow. But that's not a slow database. It's a cold one.
 
 To see why, we'll follow a single 8 KB [page](/2026/02/11/postgresql-bloat-is-a-feature-not-a-bug/#1-the-physical-layer-pages-and-tuples) on its way to your query, starting with the memory Postgres actually reads from: **the shared buffer cache**.
 
