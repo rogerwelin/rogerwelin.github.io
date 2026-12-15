@@ -42,6 +42,29 @@ Postgres has a cache like this built in: **the shared buffer cache**. Picture th
 
 The principles are the same. What differs is what it stores, how it stays fresh and how it decides what to remove.
 
+#### What It Stores
+
+An app cache usually stores things the app understands like a user or a product. The shared buffer cache stores something lower level: [pages](/2026/02/11/postgresql-bloat-is-a-feature-not-a-bug/#1-the-physical-layer-pages-and-tuples). Postgres reads and writes its data files in 8 KB pages so that is also what it caches.
+
+The cache itself is a row of slots called **buffers** and each buffer holds one page. How many buffers there are depends on `shared_buffers`, a Postgres configuration setting that says how much memory the cache gets. Postgres reads it at startup and the cache keeps that size while the server runs. The default is 128 MB which gives 16,384 buffers.
+
+A buffer is more than the page though. Each one also has a small **header** that describes the page it currently holds:
+
+![The shared buffer cache: a row of buffers, with one buffer zoomed in to show its header fields and its 8 KB page](/assets/images/postgres-buffer-cache-diagram-a.svg)
+
+- **Address**: which page this is, given as a data file and a block number. The block number is the page's position in that file so block 0 is the first 8 KB and block 1 the next.
+- **Dirty flag**: set when the page has been changed in memory and the file on disk doesn't have that change yet.
+- **Usage count**: a small counter that goes up when the page is used. It tells Postgres which pages are popular.
+- **Pin count**: how many processes are using the page right now. A pinned page can't be removed from the cache.
+
+No need to memorize these. Each one gets its own part below where we watch it change in a live database.
+
+The address also solves the first problem any cache has which is finding things. Reading 16,384 headers every time a query needs a page would be far too slow. So Postgres keeps a lookup table (a hash table) next to the buffers that maps each address to the buffer holding that page:
+
+![The buffer manager looks up a page address in the lookup table, which points to the buffer holding that page](/assets/images/postgres-buffer-cache-diagram-b.svg)
+
+The part of Postgres that does this lookup is called the **buffer manager**. It plays the app in our earlier diagram: a query asks the buffer manager for a page and the buffer manager checks the cache first.
+
 
 from disk to memory  
 how a query reads: check buffer cache first, only go to disk on a miss  
