@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Cache architecture diagram in Excalidraw style">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --stroke-main: #1e1e1e;
+      --text-main: #1e1e1e;
+      --text-muted: #555555;
+      --box-fill: rgba(0, 0, 0, 0.03);
+      --cache-stroke: #099268;
+      --cache-fill: rgba(18, 184, 134, 0.12);
+      --cache-hatch: rgba(9, 146, 104, 0.15);
+      --cache-title: #087f5b;
+      --item-stroke: #1e1e1e;
+      --item-fill: rgba(255, 255, 255, 0.65);
+      --item-hatch: rgba(9, 146, 104, 0.18);
+      --accent-orange: #d9480f;
+      --accent-orange-fill: rgba(232, 89, 12, 0.10);
+      --accent-orange-hatch: rgba(217, 72, 15, 0.20);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --stroke-main: #e5e7eb;
+        --text-main: #f3f4f6;
+        --text-muted: #adb5bd;
+        --box-fill: rgba(255, 255, 255, 0.04);
+        --cache-stroke: #38d9a9;
+        --cache-fill: rgba(12, 133, 99, 0.28);
+        --cache-hatch: rgba(56, 217, 169, 0.16);
+        --cache-title: #63e6be;
+        --item-stroke: #d1d5db;
+        --item-fill: rgba(255, 255, 255, 0.05);
+        --item-hatch: rgba(56, 217, 169, 0.22);
+        --accent-orange: #ff7a45;
+        --accent-orange-fill: rgba(255, 107, 53, 0.14);
+        --accent-orange-hatch: rgba(255, 122, 69, 0.24);
+      }
+    }
+
+    text {
+      font-family: 'Virgil', 'Excalifont', 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive, sans-serif;
+      fill: var(--text-main);
+    }
+    .title { font-size: 21px; font-weight: 700; text-anchor: middle; }
+    .subtitle { font-size: 14px; fill: var(--text-muted); text-anchor: middle; }
+    .label { font-size: 15px; text-anchor: middle; }
+    .label-left { font-size: 15px; text-anchor: start; }
+    .cache-text { fill: var(--cache-title); }
+    .orange-text { fill: var(--accent-orange); }
+
+    .sketch-box {
+      fill: var(--box-fill);
+      stroke: var(--stroke-main);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .sketch-overlay {
+      fill: none;
+      stroke: var(--stroke-main);
+      stroke-width: 1.2;
+      opacity: 0.65;
+      stroke-linecap: round;
+    }
+    .cache-box {
+      fill: var(--cache-fill);
+      stroke: var(--cache-stroke);
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .cache-overlay {
+      fill: none;
+      stroke: var(--cache-stroke);
+      stroke-width: 1.2;
+      opacity: 0.6;
+    }
+    .item-box {
+      fill: var(--item-fill);
+      stroke: var(--item-stroke);
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .arrow {
+      fill: none;
+      stroke: var(--stroke-main);
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .orange-arrow {
+      fill: none;
+      stroke: var(--accent-orange);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .dashed {
+      stroke-dasharray: 9 7;
+    }
+    .evict-box {
+      fill: var(--accent-orange-fill);
+      stroke: var(--accent-orange);
+      stroke-width: 2.1;
+      stroke-dasharray: 9 6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  </style>
+
+  <defs>
+    
+    <pattern id="hatch-cache" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="var(--cache-hatch)" stroke-width="1.6" />
+    </pattern>
+    <pattern id="hatch-item" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="var(--item-hatch)" stroke-width="1.5" />
+    </pattern>
+    <pattern id="hatch-orange" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+      <line x1="0" y1="0" x2="0" y2="9" stroke="var(--accent-orange-hatch)" stroke-width="1.6" />
+    </pattern>
+  </defs>
+
+  
+  <g>
+    <rect x="50" y="200" width="170" height="96" rx="16" class="sketch-box" />
+    <path d="M 66 199 Q 135 201 204 200 Q 222 200 221 217 Q 219 248 221 280 Q 221 297 204 297 Q 135 295 66 297 Q 49 296 50 280 Q 51 248 49 216 Q 50 200 66 199" class="sketch-overlay" />
+    <text x="135" y="242" class="title">App</text>
+    <text x="135" y="267" class="subtitle">Asks for data</text>
+  </g>
+
+  
+  <g>
+    <rect x="370" y="105" width="220" height="295" rx="20" class="cache-box" />
+    <rect x="370" y="105" width="220" height="295" rx="20" fill="url(#hatch-cache)" />
+    <path d="M 390 104 Q 480 107 570 104 Q 591 105 591 125 Q 589 252 591 380 Q 590 401 570 401 Q 480 399 390 401 Q 369 400 369 380 Q 371 252 369 125 Q 370 105 390 104" class="cache-overlay" />
+
+    <text x="480" y="143" class="title cache-text">Cache</text>
+    <text x="480" y="167" class="subtitle cache-text">In memory, max size</text>
+
+    
+    <rect x="395" y="192" width="170" height="44" rx="8" class="item-box" />
+    <rect x="395" y="192" width="170" height="44" rx="8" fill="url(#hatch-item)" />
+    <text x="480" y="220" class="label">user: 42</text>
+
+    
+    <rect x="395" y="250" width="170" height="44" rx="8" class="item-box" />
+    <rect x="395" y="250" width="170" height="44" rx="8" fill="url(#hatch-item)" />
+    <text x="480" y="278" class="label">post: 7</text>
+
+    
+    <rect x="395" y="308" width="170" height="44" rx="8" class="item-box" />
+    <rect x="395" y="308" width="170" height="44" rx="8" fill="url(#hatch-item)" />
+    <text x="480" y="336" class="label">comment: 12</text>
+  </g>
+
+  
+  <g>
+    <rect x="740" y="200" width="170" height="96" rx="16" class="sketch-box" />
+    <path d="M 756 199 Q 825 201 894 200 Q 912 200 911 217 Q 909 248 911 280 Q 911 297 894 297 Q 825 295 756 297 Q 739 296 740 280 Q 741 248 739 216 Q 740 200 756 199" class="sketch-overlay" />
+    <text x="825" y="242" class="title">Data store</text>
+    <text x="825" y="267" class="subtitle">Slower, original</text>
+  </g>
+
+  
+  <g>
+    
+    <path d="M 228 228 Q 295 225 362 228" class="arrow" />
+    <path d="M 347 220 Q 355 225 363 228 Q 354 232 346 236" class="arrow" />
+    <text x="295" y="213" class="label">1. Check</text>
+
+    
+    <path d="M 362 268 Q 295 271 228 268" class="arrow" />
+    <path d="M 243 260 Q 235 265 227 268 Q 236 272 244 276" class="arrow" />
+    <text x="295" y="294" class="label">Hit: serve</text>
+  </g>
+
+  
+  <g>
+    
+    <path d="M 598 228 Q 665 225 732 228" class="arrow" />
+    <path d="M 717 220 Q 725 225 733 228 Q 724 232 716 236" class="arrow" />
+    <text x="665" y="213" class="label">Miss: fetch</text>
+
+    
+    <path d="M 732 268 Q 665 271 598 268" class="arrow" />
+    <path d="M 613 260 Q 605 265 597 268 Q 606 272 614 276" class="arrow" />
+    <text x="665" y="294" class="label">Copy in</text>
+  </g>
+
+  
+  <g>
+    <path d="M 825 196 L 825 62 Q 825 56 819 56 L 486 56 Q 480 56 480 62 L 480 96" class="orange-arrow dashed" />
+    <path d="M 472 82 Q 477 90 480 98 Q 484 89 488 81" class="orange-arrow" />
+    <text x="652" y="40" class="label orange-text">Invalidate when original changes</text>
+  </g>
+
+  
+  <g>
+    <path d="M 480 404 Q 478 427 480 450" class="orange-arrow" />
+    <path d="M 472 436 Q 477 444 480 452 Q 484 443 488 435" class="orange-arrow" />
+
+    <rect x="395" y="458" width="170" height="46" rx="10" class="evict-box" />
+    <rect x="395" y="458" width="170" height="46" rx="10" fill="url(#hatch-orange)" />
+    <text x="480" y="487" class="label orange-text">user: 5</text>
+
+    <text x="585" y="487" class="label-left">Full: evicted by LRU or FIFO</text>
+  </g>
+</svg>

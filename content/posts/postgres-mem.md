@@ -28,6 +28,21 @@ To see why, we'll follow a single 8 KB [page](/2026/02/11/postgresql-bloat-is-a-
 5. [Takeaways](#5-takeaways)
 
 ### 1. The Shared Buffer Cache Explained  
+You probably already know how a cache works: it keeps a copy of the data in memory so you don't have to go to the slower data store every time.
+
+So an app checks the cache first and serves the data straight from memory when it's there. Data that's missing is fetched from the data store and copied into the cache before it's served.
+
+A copy is only useful while it matches the original so the app has to invalidate it when the data changes in the data store. This is the hard part of caching because one missed invalidation means the app serves old data.
+
+A cache also needs a maximum size or its copies would eat all the memory on the server. When it's full an eviction policy such as LRU (least recently used) or FIFO (first in, first out) decides which copy is removed to make room for new data.
+
+![How a cache works: check, hit or miss, invalidate, evict](/assets/images/cache-basics.svg)
+
+Postgres has a cache like this built in: **the shared buffer cache**. Picture the same diagram with your query as the app and the data files on disk as the data store.
+
+The principles are the same. What differs is what it stores, how it stays fresh and how it decides what to remove.
+
+
 from disk to memory  
 how a query reads: check buffer cache first, only go to disk on a miss  
 clock sweep algorithm  
