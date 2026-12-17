@@ -65,6 +65,22 @@ The address also solves the first problem any cache has which is finding things.
 
 The part of Postgres that does this lookup is called the **buffer manager**. It plays the app in our earlier diagram: a query asks the buffer manager for a page and the buffer manager checks the cache first.
 
+#### How a Query Reads a Page
+
+A query doesn't contain page addresses. It contains a table name and a condition:
+
+```sql
+SELECT * FROM users WHERE id = 42;
+```
+
+Postgres fills in the address itself. The table name gives the file because the system catalog records which data file belongs to `users`. The block numbers come from how the planner decides to read the table. A *sequential scan* asks for every block from first to last. An *index scan* reads a few pages of the index to find out which block holds row 42 and then asks for only that one.
+
+<label class="zoom"><input type="checkbox"><img src="/assets/images/query-to-page.svg" alt="How a query reads a page: parse, plan, execute, then the buffer manager answers each page request with a hit or a miss" loading="lazy"></label>
+
+The scan decides which pages are needed and the cache decides where they come from. So a sequential scan visits every page even when all of them are already in memory.
+
+Either way each request reaches the buffer manager as a file and a block number. What happens next depends on whether that page is in the cache.
+
 
 from disk to memory  
 how a query reads: check buffer cache first, only go to disk on a miss  

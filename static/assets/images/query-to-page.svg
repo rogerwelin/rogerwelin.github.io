@@ -1,0 +1,323 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 660" width="1360" height="660" role="img" aria-label="How a Query Reads a Page diagram in Excalidraw style">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --stroke-main: #1e1e1e;
+      --text-main: #1e1e1e;
+      --text-muted: #495057;
+      --box-fill: rgba(0, 0, 0, 0.025);
+      --note-fill: #f8f9fa;
+      --yellow-stroke: #b07d0a;
+      --yellow-fill: rgba(245, 194, 66, 0.12);
+      --yellow-text: #946605;
+      --green-stroke: #099268;
+      --green-fill: rgba(18, 184, 134, 0.10);
+      --green-hatch: rgba(9, 146, 104, 0.16);
+      --green-text: #087f5b;
+      --orange-stroke: #d9480f;
+      --orange-fill: rgba(232, 89, 12, 0.08);
+      --orange-text: #c93b08;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --stroke-main: #e5e7eb;
+        --text-main: #f3f4f6;
+        --text-muted: #adb5bd;
+        --box-fill: rgba(255, 255, 255, 0.03);
+        --note-fill: #232528;
+        --yellow-stroke: #f3d078;
+        --yellow-fill: rgba(243, 208, 120, 0.06);
+        --yellow-text: #f3d078;
+        --green-stroke: #38d9a9;
+        --green-fill: rgba(12, 133, 99, 0.24);
+        --green-hatch: rgba(56, 217, 169, 0.18);
+        --green-text: #63e6be;
+        --orange-stroke: #ff7a45;
+        --orange-fill: rgba(255, 107, 53, 0.10);
+        --orange-text: #ff8c5a;
+      }
+    }
+
+    text {
+      font-family: 'Virgil', 'Excalifont', 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive, sans-serif;
+      fill: var(--text-main);
+      text-anchor: middle;
+    }
+    .heading { font-size: 34px; font-weight: 700; }
+    .box-title { font-size: 20px; font-weight: 700; }
+    .sub-title { font-size: 14px; font-weight: 700; }
+    .body { font-size: 13px; fill: var(--text-muted); }
+    .code { font-size: 13px; font-family: 'Virgil', 'Excalifont', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .small { font-size: 12px; fill: var(--text-muted); }
+    .label { font-size: 14px; font-weight: 700; }
+    .yellow-text { fill: var(--yellow-text); }
+    .green-text { fill: var(--green-text); }
+    .orange-text { fill: var(--orange-text); }
+
+    .stroke-main {
+      fill: var(--box-fill);
+      stroke: var(--stroke-main);
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .stroke-overlay {
+      fill: none;
+      stroke: var(--stroke-main);
+      stroke-width: 1.1;
+      opacity: 0.55;
+      stroke-linecap: round;
+    }
+    .stroke-yellow {
+      fill: var(--yellow-fill);
+      stroke: var(--yellow-stroke);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .stroke-yellow-overlay {
+      fill: none;
+      stroke: var(--yellow-stroke);
+      stroke-width: 1.1;
+      opacity: 0.6;
+    }
+    .stroke-green {
+      fill: var(--green-fill);
+      stroke: var(--green-stroke);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .stroke-green-overlay {
+      fill: none;
+      stroke: var(--green-stroke);
+      stroke-width: 1.1;
+      opacity: 0.6;
+    }
+    .stroke-orange {
+      fill: var(--orange-fill);
+      stroke: var(--orange-stroke);
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .note-box {
+      fill: var(--note-fill);
+      stroke: var(--stroke-main);
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .arrow {
+      fill: none;
+      stroke: var(--stroke-main);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .arrow-green {
+      fill: none;
+      stroke: var(--green-stroke);
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .arrow-orange {
+      fill: none;
+      stroke: var(--orange-stroke);
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .underline {
+      fill: none;
+      stroke: var(--stroke-main);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+    }
+  </style>
+
+  <defs>
+    <pattern id="hatch-green" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+      <line x1="0" y1="0" x2="0" y2="9" stroke="var(--green-hatch)" stroke-width="1.5" />
+    </pattern>
+  </defs>
+
+  
+  <g>
+    <text x="680" y="72" class="heading">How a Query Reads a Page</text>
+    <path d="M 452 84 Q 680 81 908 84" class="underline" />
+    <path d="M 464 90 Q 680 88 896 90" class="underline" opacity="0.7" />
+  </g>
+
+  
+  <g>
+    <rect x="24" y="263" width="186" height="104" rx="16" class="stroke-yellow" />
+    <path d="M 40 262 Q 117 265 194 262 Q 211 263 211 280 Q 209 315 211 350 Q 210 368 194 368 Q 117 366 40 368 Q 23 367 23 350 Q 25 315 23 280 Q 24 263 40 262" class="stroke-yellow-overlay" />
+    <text x="117" y="297" class="box-title yellow-text">Query</text>
+    <text x="117" y="326" class="code">SELECT * FROM users</text>
+    <text x="117" y="346" class="code">WHERE id = 42;</text>
+  </g>
+
+  
+  <g>
+    <path d="M 214 315 Q 232 313 248 315" class="arrow" />
+    <path d="M 237 308 Q 244 313 250 315 Q 243 318 236 322" class="arrow" />
+  </g>
+
+  
+  <g>
+    <rect x="254" y="263" width="136" height="104" rx="16" class="stroke-main" />
+    <path d="M 270 262 Q 322 264 374 262 Q 391 263 391 280 Q 389 315 391 350 Q 390 368 374 368 Q 322 366 270 368 Q 253 367 253 350 Q 255 315 253 280 Q 254 263 270 262" class="stroke-overlay" />
+    <text x="322" y="298" class="box-title">Parse</text>
+    <text x="322" y="326" class="body">Syntax check &amp;</text>
+    <text x="322" y="345" class="body">AST / query tree</text>
+  </g>
+
+  
+  <g>
+    <path d="M 394 315 Q 412 313 428 315" class="arrow" />
+    <path d="M 417 308 Q 424 313 430 315 Q 423 318 416 322" class="arrow" />
+  </g>
+
+  
+  <g>
+    <rect x="434" y="263" width="136" height="104" rx="16" class="stroke-green" />
+    <path d="M 450 262 Q 502 264 554 262 Q 571 263 571 280 Q 569 315 571 350 Q 570 368 554 368 Q 502 366 450 368 Q 433 367 433 350 Q 435 315 433 280 Q 434 263 450 262" class="stroke-green-overlay" />
+    <text x="502" y="298" class="box-title green-text">Plan</text>
+    <text x="502" y="326" class="body">Planner decides</text>
+    <text x="502" y="345" class="body">how to read</text>
+  </g>
+
+  
+  <g transform="rotate(3 546 226)">
+    <path d="M 488 192 L 586 192 L 602 208 L 602 260 L 488 260 Z" class="note-box" />
+    <path d="M 586 192 L 586 208 L 602 208" class="arrow" stroke-width="1.5" />
+    <text x="543" y="213" class="small">Catalog:</text>
+    <text x="543" y="230" class="small">table 'users'</text>
+    <text x="543" y="247" class="small">-&gt; data file ID</text>
+  </g>
+
+  
+  <g>
+    
+    <path d="M 450 368 L 450 538 Q 450 546 458 546 L 471 546" class="arrow" />
+    <path d="M 450 432 Q 450 440 458 440 L 471 440" class="arrow" />
+    <path d="M 462 434 Q 468 438 473 440 Q 467 442 462 446" class="arrow" />
+    <path d="M 462 540 Q 468 544 473 546 Q 467 548 462 552" class="arrow" />
+
+    
+    <rect x="476" y="398" width="178" height="84" rx="14" class="stroke-main" />
+    <text x="565" y="424" class="sub-title">[Sequential Scan]</text>
+    <text x="565" y="446" class="small">Asks for every block</text>
+    <text x="565" y="463" class="small">from first to last</text>
+
+    
+    <rect x="476" y="504" width="178" height="84" rx="14" class="stroke-main" />
+    <text x="565" y="530" class="sub-title">[Index Scan]</text>
+    <text x="565" y="552" class="small">Reads index → finds</text>
+    <text x="565" y="569" class="small">exact block for row 42</text>
+  </g>
+
+  
+  <g>
+    <path d="M 574 315 Q 592 313 608 315" class="arrow" />
+    <path d="M 597 308 Q 604 313 610 315 Q 603 318 596 322" class="arrow" />
+  </g>
+
+  
+  <g>
+    <rect x="614" y="263" width="128" height="104" rx="16" class="stroke-main" />
+    <path d="M 630 262 Q 678 264 726 262 Q 743 263 743 280 Q 741 315 743 350 Q 742 368 726 368 Q 678 366 630 368 Q 613 367 613 350 Q 615 315 613 280 Q 614 263 630 262" class="stroke-overlay" />
+    <text x="678" y="298" class="box-title">Execute</text>
+    <text x="678" y="326" class="body">Executor</text>
+    <text x="678" y="345" class="body">runs scan</text>
+
+    
+    <g transform="rotate(-2 710 416)">
+      <text x="710" y="400" class="small">Scan decides</text>
+      <text x="710" y="417" class="small">WHICH pages</text>
+      <text x="710" y="434" class="small">are needed</text>
+    </g>
+  </g>
+
+  
+  <g>
+    <text x="810" y="280" class="label">Request:</text>
+    <text x="810" y="299" class="label">File &amp; Block #</text>
+
+    <path d="M 746 315 Q 810 313 872 315" class="arrow" />
+    <path d="M 860 308 Q 867 313 874 315 Q 866 318 859 322" class="arrow" />
+
+    <text x="810" y="338" class="small">e.g., (File 16384,</text>
+    <text x="810" y="355" class="small">Block 84)</text>
+  </g>
+
+  
+  <g>
+    <rect x="878" y="248" width="160" height="134" rx="18" class="stroke-green" />
+    <rect x="878" y="248" width="160" height="134" rx="18" fill="url(#hatch-green)" />
+    <path d="M 896 247 Q 958 250 1020 247 Q 1039 248 1039 266 Q 1037 315 1039 364 Q 1038 383 1020 383 Q 958 381 896 383 Q 877 382 877 364 Q 879 315 877 266 Q 878 248 896 247" class="stroke-green-overlay" />
+    <text x="958" y="286" class="box-title">Buffer</text>
+    <text x="958" y="311" class="box-title">Manager</text>
+    <text x="958" y="340" class="small">Handles page requests,</text>
+    <text x="958" y="358" class="small">checks shared buffers</text>
+  </g>
+
+  
+  <g>
+    <path d="M 1042 315 Q 1056 313 1070 315" class="arrow" />
+    <path d="M 1059 308 Q 1066 313 1072 315 Q 1065 318 1058 322" class="arrow" />
+  </g>
+
+  
+  <g>
+    <path d="M 1118 263 L 1164 315 L 1118 367 L 1072 315 Z" class="stroke-main" />
+    <text x="1118" y="310" class="label">Hit or</text>
+    <text x="1118" y="330" class="label">Miss?</text>
+  </g>
+
+  
+  <g>
+    <path d="M 1118 261 L 1118 234 Q 1118 224 1128 224 L 1182 224" class="arrow-green" />
+    <path d="M 1170 217 Q 1177 222 1184 224 Q 1176 227 1169 231" class="arrow-green" />
+    <text x="1146" y="212" class="label green-text">HIT</text>
+
+    <rect x="1188" y="194" width="148" height="60" rx="12" class="stroke-green" />
+    <text x="1262" y="220" class="small green-text" font-weight="700">Page in Cache /</text>
+    <text x="1262" y="238" class="small green-text" font-weight="700">Shared Buffers</text>
+
+    <text x="1262" y="274" class="small">Fast read</text>
+    <text x="1262" y="290" class="small">from memory!</text>
+  </g>
+
+  
+  <g>
+    <path d="M 1118 369 L 1118 398 Q 1118 408 1128 408 L 1182 408" class="arrow-orange" />
+    <path d="M 1170 401 Q 1177 406 1184 408 Q 1176 411 1169 415" class="arrow-orange" />
+    <text x="1146" y="432" class="label orange-text">MISS</text>
+
+    
+    <rect x="1188" y="382" width="148" height="52" rx="12" class="stroke-orange" />
+    <text x="1262" y="413" class="sub-title orange-text">Not in Cache</text>
+
+    
+    <path d="M 1262 436 Q 1260 454 1262 471" class="arrow-orange" />
+    <path d="M 1255 460 Q 1260 467 1262 473 Q 1265 466 1269 459" class="arrow-orange" />
+
+    
+    <rect x="1188" y="476" width="148" height="56" rx="12" class="stroke-orange" />
+    <text x="1262" y="500" class="sub-title orange-text">Read page</text>
+    <text x="1262" y="519" class="sub-title orange-text">from Disk</text>
+
+    
+    <path d="M 1262 534 Q 1260 552 1262 569" class="arrow-orange" />
+    <path d="M 1255 558 Q 1260 565 1262 571 Q 1265 564 1269 557" class="arrow-orange" />
+
+    
+    <rect x="1188" y="574" width="148" height="58" rx="12" class="stroke-orange" />
+    <text x="1262" y="599" class="sub-title orange-text">Copy page into</text>
+    <text x="1262" y="618" class="sub-title orange-text">Buffer Cache</text>
+  </g>
+</svg>

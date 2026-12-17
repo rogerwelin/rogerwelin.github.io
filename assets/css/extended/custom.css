@@ -137,3 +137,31 @@
 .light .post-content .highlight {
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
 }
+
+/* Click-to-zoom image, no JavaScript.
+   Usage: <label class="zoom"><input type="checkbox"><img src="..." alt="..."></label>
+   Click shows the image full screen on the same page; click again closes it. */
+.zoom {
+    display: block;
+    cursor: zoom-in;
+}
+
+.zoom input {
+    display: none;
+}
+
+.zoom input:checked + img {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    margin: 0;
+    padding: 2vmin;
+    box-sizing: border-box;
+    border-radius: 0;
+    object-fit: contain;
+    background: var(--theme);
+    cursor: zoom-out;
+}
