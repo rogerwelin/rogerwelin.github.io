@@ -81,10 +81,49 @@ The scan decides which pages are needed and the cache decides where they come fr
 
 Either way each request reaches the buffer manager as a file and a block number. What happens next depends on whether that page is in the cache.
 
+A page that is in the cache is a **hit** and the query reads it straight from memory. A page that isn't is a **miss**. The buffer manager then picks a buffer, reads the page from the data file into it and adds its address to the lookup table. From there it is served like any other cached page and it stays until its buffer is needed for something else.
 
-from disk to memory  
-how a query reads: check buffer cache first, only go to disk on a miss  
-clock sweep algorithm  
+[DEMO PLACEHOLDER: same query twice with EXPLAIN (ANALYZE, BUFFERS). First run shows shared read (miss), second run shows shared hit. Output must come from a real run on postgres:18.]
+
+
+#### How The Buffer Cache Stays Fresh
+
+Remember the hard part of caching: the data changes in the data store and the cached copy goes stale. That can only happen when a change reaches the data store without passing through the cache.
+
+Postgres doesn't allow that. An INSERT, UPDATE or DELETE makes its change to the page in the buffer and not in the data file. The buffer's dirty flag is then set which means the page in memory is newer than the page in the file.
+
+So the roles are reversed compared to an traditional app cache. The cache holds the current version and the file is the one that lags behind. There is nothing to invalidate because queries read the page from that same buffer.
+
+[DIAGRAM D: one buffer with a newer page marked dirty, the data file with the older page, a "checkpoint" arrow from buffer to file]
+
+That raises an obvious worry since memory is lost in a crash. Postgres covers it with a separate log on disk called the write-ahead log or WAL. Every change is described in the WAL and the WAL is written to disk when the transaction commits. After a crash Postgres replays the WAL and redoes the changes that never reached the data files.
+
+The dirty pages themselves are written to the data files later in the background. This happens at a checkpoint which Postgres runs every five minutes by default and sooner under heavy writing. A written page is clean again and stays in the cache.
+
+The delay is deliberate. A page that changes a hundred times between two checkpoints can be written to its file once.
+
+{{< callout title="Key insight" >}}
+Writes are memory operations too. A change is made to a page in memory and logged to the WAL. The data file catches up later.
+{{< /callout >}}
+
+[DEMO PLACEHOLDER: UPDATE a row, show isdirty = t in pg_buffercache. Run CHECKPOINT, show isdirty = f. Real run needed.]
+
+
+#### How The Buffer Cache Decides What to Remove - The Clock Sweep Algorithm
+
+The cache has a fixed number of buffers so sooner or later a miss arrives and every buffer is taken. The buffer manager then has to empty one. This is called **eviction**.
+
+The ideal page to evict is the one nobody will need again. The cache recap mentioned LRU which removes the page that was used longest ago. Postgres uses a cheaper approximation called **clock sweep** and it relies on two fields from the buffer header.
+
+The **usage count** goes up by one each time a page is used and stops at 5. The **pin count** is above zero while some query is in the middle of using the page.
+
+Now picture the buffers in a circle with a clock hand pointing at one of them. When a buffer is needed the hand starts moving and applies three rules to each buffer it reaches:
+
+1. Pinned: skip it.
+2. Usage count above zero: lower it by one and move on.
+3. Usage count zero and not pinned: evict this one.
+
+[DIAGRAM E: buffers in a circle with usage counts 0 to 5, a clock hand, one buffer pinned, one being evicted. Replaces clock-sweep.svg]
 
 ![clock-sweep](/assets/images/clock-sweep.svg)
 
