@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 530" width="720" height="530" role="img" aria-labelledby="t d">
+<title id="t">Clock sweep: one pass of the hand over six buffers</title>
+<desc id="d">Six buffers in a circle. The clock hand starts at the top and moves clockwise. At the first buffer the usage count is lowered from 2 to 1. The second buffer is pinned and is skipped. At the third buffer the usage count is lowered from 1 to 0. The fourth buffer has usage count 0 and is not pinned, so its page is evicted and a new page takes the buffer with usage count 1. The last two buffers, with usage counts 5 and 3, are never reached.</desc>
+<style>
+    :root {
+      color-scheme: light dark;
+      --stroke-main: #1e1e1e;
+      --text-main: #1e1e1e;
+      --text-muted: #555555;
+      --box-fill: rgba(0, 0, 0, 0.03);
+      --orbit: rgba(0, 0, 0, 0.22);
+      --green: #099268;
+      --green-fill: rgba(18, 184, 134, 0.16);
+      --orange: #d9480f;
+      --orange-fill: rgba(232, 89, 12, 0.14);
+      --purple: #6741d9;
+      --hub-fill: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --stroke-main: #e5e7eb;
+        --text-main: #f3f4f6;
+        --text-muted: #adb5bd;
+        --box-fill: rgba(255, 255, 255, 0.05);
+        --orbit: rgba(255, 255, 255, 0.25);
+        --green: #38d9a9;
+        --green-fill: rgba(56, 217, 169, 0.20);
+        --orange: #ff7a45;
+        --orange-fill: rgba(255, 122, 69, 0.20);
+        --purple: #b197fc;
+        --hub-fill: #1d1e20;
+      }
+    }
+    text {
+      font-family: 'Virgil', 'Excalifont', 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive, sans-serif;
+      fill: var(--text-main);
+    }
+    .page { font-size: 17.5px; font-weight: 700; text-anchor: middle; }
+    .usage { font-size: 17.5px; text-anchor: middle; fill: var(--text-muted); }
+    .changed { fill: var(--green); font-weight: 700; }
+    .pinned { fill: var(--purple); font-weight: 700; }
+    .fresh { fill: var(--orange); }
+    .lt { font-size: 17.5px; font-weight: 700; }
+    .ls { font-size: 16px; fill: var(--text-muted); }
+    .num { font-size: 15px; font-weight: 700; text-anchor: middle; fill: var(--hub-fill); }
+    .cap { font-size: 18.5px; text-anchor: middle; }
+    .back { fill: var(--hub-fill); }
+    .box { fill: var(--box-fill); stroke: var(--stroke-main); stroke-width: 2; }
+    .orbit { fill: none; stroke: var(--orbit); stroke-width: 1.5; stroke-dasharray: 5 7; }
+    .hl { fill: var(--green-fill); stroke: var(--green); stroke-width: 3.5; }
+    .hl-evict { fill: var(--orange-fill); stroke: var(--orange); stroke-width: 3.5; }
+    .badge { fill: var(--stroke-main); }
+    .badge-evict { fill: var(--orange); }
+    .handline { stroke: var(--stroke-main); stroke-width: 4; stroke-linecap: round; fill: none; }
+    .handhead { fill: var(--stroke-main); stroke: var(--stroke-main); stroke-width: 2; stroke-linejoin: round; }
+    .hub { fill: var(--hub-fill); stroke: var(--stroke-main); stroke-width: 3; }
+
+    /* Without animation (reduced motion): the finished sweep, every step labelled. */
+    .hand { transform-origin: 290px 250px; transform: rotate(180deg); }
+    .hl0, .hl1, .hl2 { opacity: 0; }
+    .cap0, .cap1, .cap2, .cap3 { opacity: 0; }
+    .after0, .after2, .newpage { opacity: 0; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hand { animation: hand 18s ease-in-out infinite both; }
+      .handwrap { animation: handfade 18s linear infinite both; }
+      .hl0 { animation: hl0 18s linear infinite both; }
+      .lab0 { animation: lab0 18s linear infinite both; }
+      .cap0 { animation: cap0 18s linear infinite both; }
+      .hl1 { animation: hl1 18s linear infinite both; }
+      .lab1 { animation: lab1 18s linear infinite both; }
+      .cap1 { animation: cap1 18s linear infinite both; }
+      .hl2 { animation: hl2 18s linear infinite both; }
+      .lab2 { animation: lab2 18s linear infinite both; }
+      .cap2 { animation: cap2 18s linear infinite both; }
+      .hl3 { animation: hl3 18s linear infinite both; }
+      .lab3 { animation: lab3 18s linear infinite both; }
+      .cap3 { animation: cap3 18s linear infinite both; }
+      .before0 { animation: before0 18s linear infinite both; }
+      .after0 { animation: after0 18s linear infinite both; }
+      .before2 { animation: before2 18s linear infinite both; }
+      .after2 { animation: after2 18s linear infinite both; }
+      .oldpage { animation: oldpage 18s linear infinite both; }
+      .newpage { animation: newpage 18s linear infinite both; }
+    }
+    @keyframes hand { 0%, 24% { transform: rotate(0deg) } 28%, 46% { transform: rotate(60deg) } 50%, 68% { transform: rotate(120deg) } 72%, 100% { transform: rotate(180deg) } } @keyframes handfade { 0% { opacity: 0 } 3%, 96% { opacity: 1 } 100% { opacity: 0 } } @keyframes hl0 { 0%, 4% { opacity: 0 } 5.5%, 24% { opacity: 1 } 26.5%, 100% { opacity: 0 } } @keyframes lab0 { 0%, 6% { opacity: 0 } 7.5%, 96% { opacity: 1 } 98.5%, 100% { opacity: 0 } } @keyframes cap0 { 0%, 5% { opacity: 0 } 6.5%, 24% { opacity: 1 } 26.5%, 100% { opacity: 0 } } @keyframes hl1 { 0%, 28% { opacity: 0 } 29.5%, 46% { opacity: 1 } 48.5%, 100% { opacity: 0 } } @keyframes lab1 { 0%, 30% { opacity: 0 } 31.5%, 96% { opacity: 1 } 98.5%, 100% { opacity: 0 } } @keyframes cap1 { 0%, 29% { opacity: 0 } 30.5%, 46% { opacity: 1 } 48.5%, 100% { opacity: 0 } } @keyframes hl2 { 0%, 50% { opacity: 0 } 51.5%, 68% { opacity: 1 } 70.5%, 100% { opacity: 0 } } @keyframes lab2 { 0%, 52% { opacity: 0 } 53.5%, 96% { opacity: 1 } 98.5%, 100% { opacity: 0 } } @keyframes cap2 { 0%, 51% { opacity: 0 } 52.5%, 68% { opacity: 1 } 70.5%, 100% { opacity: 0 } } @keyframes hl3 { 0%, 72% { opacity: 0 } 73.5%, 96% { opacity: 1 } 98.5%, 100% { opacity: 0 } } @keyframes lab3 { 0%, 74% { opacity: 0 } 75.5%, 96% { opacity: 1 } 98.5%, 100% { opacity: 0 } } @keyframes cap3 { 0%, 73% { opacity: 0 } 74.5%, 96% { opacity: 1 } 98.5%, 100% { opacity: 0 } } @keyframes before0 { 0%, 14% { opacity: 1 } 15.5%, 96% { opacity: 0 } 99%, 100% { opacity: 1 } } @keyframes after0 { 0%, 14% { opacity: 0 } 15.5%, 96% { opacity: 1 } 98.5%, 100% { opacity: 0 } } @keyframes before2 { 0%, 59% { opacity: 1 } 60.5%, 96% { opacity: 0 } 99%, 100% { opacity: 1 } } @keyframes after2 { 0%, 59% { opacity: 0 } 60.5%, 96% { opacity: 1 } 98.5%, 100% { opacity: 0 } } @keyframes oldpage { 0%, 79% { opacity: 1 } 80.5%, 96% { opacity: 0 } 99%, 100% { opacity: 1 } } @keyframes newpage { 0%, 85% { opacity: 0 } 86.5%, 96% { opacity: 1 } 98.5%, 100% { opacity: 0 } }
+</style>
+<circle class="orbit" cx="290" cy="250" r="170"/>
+<g class="handwrap"><g class="hand"><line class="handline" x1="290" y1="250" x2="290" y2="174"/><path class="handhead" d="M 290 162 L 281 180 L 299 180 Z"/></g></g>
+<circle class="hub" cx="290" cy="250" r="9"/>
+<rect class="back" x="209.0" y="46.0" width="162" height="68" rx="12"/>
+<rect class="box" x="209.0" y="46.0" width="162" height="68" rx="12"/>
+<rect class="hl hl0" x="209.0" y="46.0" width="162" height="68" rx="12"/>
+<text class="page" x="290.0" y="73.0">users, block 3</text>
+<text class="usage before0" x="290.0" y="99.0">usage 2</text>
+<text class="usage changed after0" x="290.0" y="99.0">usage 1</text>
+<rect class="back" x="356.2" y="131.0" width="162" height="68" rx="12"/>
+<rect class="box" x="356.2" y="131.0" width="162" height="68" rx="12"/>
+<rect class="hl hl1" x="356.2" y="131.0" width="162" height="68" rx="12"/>
+<text class="page" x="437.2" y="158.0">orders, block 0</text>
+<text class="usage" x="437.2" y="184.0">usage 0 · <tspan class="pinned">pinned</tspan></text>
+<rect class="back" x="356.2" y="301.0" width="162" height="68" rx="12"/>
+<rect class="box" x="356.2" y="301.0" width="162" height="68" rx="12"/>
+<rect class="hl hl2" x="356.2" y="301.0" width="162" height="68" rx="12"/>
+<text class="page" x="437.2" y="328.0">users, block 7</text>
+<text class="usage before2" x="437.2" y="354.0">usage 1</text>
+<text class="usage changed after2" x="437.2" y="354.0">usage 0</text>
+<rect class="back" x="209.0" y="386.0" width="162" height="68" rx="12"/>
+<rect class="box" x="209.0" y="386.0" width="162" height="68" rx="12"/>
+<rect class="hl-evict hl3" x="209.0" y="386.0" width="162" height="68" rx="12"/>
+<g class="oldpage"><text class="page" x="290.0" y="413.0">posts, block 12</text><text class="usage" x="290.0" y="439.0">usage 0</text></g>
+<g class="newpage"><text class="page fresh" x="290.0" y="413.0">orders, block 5</text><text class="usage fresh" x="290.0" y="439.0">usage 1</text></g>
+<rect class="back" x="61.8" y="301.0" width="162" height="68" rx="12"/>
+<rect class="box" x="61.8" y="301.0" width="162" height="68" rx="12"/>
+<text class="page" x="142.8" y="328.0">users, block 9</text>
+<text class="usage" x="142.8" y="354.0">usage 5</text>
+<rect class="back" x="61.8" y="131.0" width="162" height="68" rx="12"/>
+<rect class="box" x="61.8" y="131.0" width="162" height="68" rx="12"/>
+<text class="page" x="142.8" y="158.0">posts, block 4</text>
+<text class="usage" x="142.8" y="184.0">usage 3</text>
+<g class="lab0"><circle class="badge" cx="395.0" cy="69.0" r="12"/><text class="num" x="395.0" y="74.0">1</text><text class="lt" x="415.0" y="74.0">usage 2 → 1</text><text class="ls" x="415.0" y="97.0">move on</text></g>
+<g class="lab1"><circle class="badge" cx="542.2" cy="154.0" r="12"/><text class="num" x="542.2" y="159.0">2</text><text class="lt" x="562.2" y="159.0">pinned</text><text class="ls" x="562.2" y="182.0">skip</text></g>
+<g class="lab2"><circle class="badge" cx="542.2" cy="324.0" r="12"/><text class="num" x="542.2" y="329.0">3</text><text class="lt" x="562.2" y="329.0">usage 1 → 0</text><text class="ls" x="562.2" y="352.0">move on</text></g>
+<g class="lab3"><circle class="badge-evict" cx="395.0" cy="409.0" r="12"/><text class="num" x="395.0" y="414.0">4</text><text class="lt" x="415.0" y="414.0">usage 0: evict</text><text class="ls" x="415.0" y="437.0">new page starts at usage 1</text></g>
+<text class="cap cap0" x="360.0" y="508">Rule 2 · Usage count above zero: lower it by one and move on.</text>
+<text class="cap cap1" x="360.0" y="508">Rule 1 · Pinned: skip it.</text>
+<text class="cap cap2" x="360.0" y="508">Rule 2 · Usage count above zero: lower it by one and move on.</text>
+<text class="cap cap3" x="360.0" y="508">Rule 3 · Usage count zero and not pinned: evict this one.</text>
+</svg>

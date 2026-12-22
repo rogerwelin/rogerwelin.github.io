@@ -1,10 +1,12 @@
 +++
 date = '2026-03-20T22:47:05+01:00'
-draft = true
+draft = false
 title = "Postgres Is an In-Memory Database (When It's Warm)"
 +++
 
 ## Introduction
+
+![A Postgres elephant between a warm server with glowing pages and a frozen server with pages locked in ice](/assets/images/pg-cache.webp)
 
 Years ago, in an architecture meeting, we were discussing whether to move our data out of an in-memory data grid and into Postgres. A colleague made the case for staying where we were:
 
@@ -103,7 +105,7 @@ The dirty pages themselves are written to the data files later in the background
 The delay is deliberate. A page that changes a hundred times between two checkpoints can be written to its file once.
 
 {{< callout title="Key insight" >}}
-Writes are memory operations too. A change is made to a page in memory and logged to the WAL. The data file catches up later.
+A write changes its page in a buffer and not in the data file, loading the page first if it isn't cached. What has to reach disk at commit is the WAL. The data file catches up later.
 {{< /callout >}}
 
 [DEMO PLACEHOLDER: UPDATE a row, show isdirty = t in pg_buffercache. Run CHECKPOINT, show isdirty = f. Real run needed.]
@@ -123,9 +125,7 @@ Now picture the buffers in a circle with a clock hand pointing at one of them. W
 2. Usage count above zero: lower it by one and move on.
 3. Usage count zero and not pinned: evict this one.
 
-[DIAGRAM E: buffers in a circle with usage counts 0 to 5, a clock hand, one buffer pinned, one being evicted. Replaces clock-sweep.svg]
-
-![clock-sweep](/assets/images/clock-sweep.svg)
+![Animated clock sweep over six buffers: the hand lowers one usage count, skips a pinned buffer, lowers another count and evicts the first unpinned buffer with usage count zero](/assets/images/clock-sweep-steps.svg)
 
 ### 2. The OS Cache  
 the OS page cache (filesystem cache) sits below shared_buffers  
