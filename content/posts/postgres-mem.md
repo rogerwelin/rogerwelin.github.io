@@ -25,11 +25,13 @@ To see why, we'll follow a single 8 KB [page](/2026/02/11/postgresql-bloat-is-a-
 **Table of Contents**
 1. [The Shared Buffer Cache Explained](#1-the-shared-buffer-cache-explained)
 2. [The OS Cache](#2-the-os-cache)
-3. [Demonstration](#3-demonstration)
-4. [The Working Set](#4-the-working-set)
-5. [Takeaways](#5-takeaways)
+3. [The Working Set](#3-the-working-set)
+4. [Takeaways](#4-takeaways)
 
 ### 1. The Shared Buffer Cache Explained  
+
+#### How a Cache Works
+
 You probably already know how a cache works: it keeps a copy of the data in memory so you don't have to go to the slower data store every time.
 
 So an app checks the cache first and serves the data straight from memory when it's there. Data that's missing is fetched from the data store and copied into the cache before it's served.
@@ -44,7 +46,7 @@ Postgres has a cache like this built in: **the shared buffer cache**. Picture th
 
 The principles are the same. What differs is what it stores, how it stays fresh and how it decides what to remove.
 
-#### What It Stores
+#### What The Buffer Cache Stores
 
 An app cache usually stores things the app understands like a user or a product. The shared buffer cache stores something lower level: [pages](/2026/02/11/postgresql-bloat-is-a-feature-not-a-bug/#1-the-physical-layer-pages-and-tuples). Postgres reads and writes its data files in 8 KB pages so that is also what it caches.
 
@@ -127,21 +129,60 @@ Now picture the buffers in a circle with a clock hand pointing at one of them. W
 
 ![Animated clock sweep over six buffers: the hand lowers one usage count, skips a pinned buffer, lowers another count and evicts the first unpinned buffer with usage count zero](/assets/images/clock-sweep-steps.svg)
 
+The next query that needs an evicted page gets a miss. But a miss doesn't have to mean a trip to disk because below Postgres sits a second cache: the operating system keeps its own copies of file pages in memory and the evicted page is often still there.
+
 ### 2. The OS Cache  
-the OS page cache (filesystem cache) sits below shared_buffers  
-A page evicted from shared_buffers often still lives in OS cache — so "disk read" ≠ actual spinning rust / SSD access  
-Double caching: why the common advice is shared_buffers = 25% of RAM — the rest is left for the OS cache  
+By default Postgres does not read its data files straight from the disk. It asks the operating system for them and Linux keeps its own cache of file contents in memory called the page cache. It works for every file on the machine and not just for Postgres, so we can watch it with nothing but a file and cat.
 
-### 3. Demonstration  
-Docker examples
+We start a container and create a 10 MB file. Writing a file also puts it in the page cache so we empty the cache before reading:
 
-### 4. The Working Set (if workload fit entirely in memory or when it does not)
+```bash
+$ docker run --rm -it --privileged postgres:18 bash
+
+$ dd if=/dev/urandom of=/tmp/demo.bin bs=1M count=10
+10+0 records in
+10+0 records out
+10485760 bytes (10 MB, 10 MiB) copied, 0.0274438 s, 382 MB/s
+
+$ sync && echo 3 > /proc/sys/vm/drop_caches
+```
+
+Now we read the file twice:
+
+```bash
+$ time cat /tmp/demo.bin > /dev/null
+
+real    0m0.098s
+user    0m0.000s
+sys     0m0.020s
+
+$ time cat /tmp/demo.bin > /dev/null
+
+real    0m0.015s
+user    0m0.001s
+sys     0m0.015s
+```
+
+Same file and same command but the second read is about six times faster. The first read had to fetch the file from disk and the second one found it in the page cache.
+
+A table is also just files on disk so the page cache holds Postgres pages the same way it held our demo file. That gives a page request three possible outcomes:
+
+![Three cases side by side: a hit served from the buffer cache, a miss copied from the OS page cache without a disk read, and a miss read from disk](/assets/images/buffer-cache-os-cache.svg)
+
+Only the third case reads from disk. A miss in the buffer cache is often the second case and that is much cheaper.
+
+Two caches also mean that the same page can be in memory twice. That is why the Postgres documentation suggests starting `shared_buffers` at about 25% of the memory on a dedicated database server and leaving the rest to the page cache.
+
+So the memory Postgres can read from is bigger than `shared_buffers`. But is it big enough for the pages your queries need?
+
+
+### 3. The Working Set
 Most production DBs don't fit entirely in RAM — and don't need to. The working set (hot data queried frequently) is usually a fraction of total size  
 How to measure your cache hit ratio: heap_blks_hit vs heap_blks_read from pg_stat_user_tables  
 The punchline: at 99%+ hit ratio, Postgres is already serving from memory with full ACID — no Redis layer needed for most read workloads  
 show pg_prewarm
 
-### 5. Takeaways
+### 4. Takeaways
 Practical tuning: shared_buffers, effective_cache_size, pg_prewarm
 cycle back to introduction
 
